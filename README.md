@@ -1,29 +1,28 @@
-# Partner Launch Kit
+# Launch Adoption Report
 
-An AI-assisted work sample for planning a joint launch of an image model integration. The companies, integration, and campaign figures are fictional. This is a standalone example, not material from a past employer or a claim of past results.
+**Can we tell who actually used a new product feature after we announced it?** This small data workflow shows how to go from separate source feeds to a follow-up report. The example is a fictional launch of an image-variation feature. All inputs, dates, roles, rules, and outcomes in this demo are synthetic; no employer datasets, schemas, or code were used. The sample was built with AI assistance.
 
-**Launch scenario.** A creative workflow app adds an image model that can use a reference image to create variations of a product shot. The launch targets creative operations leads at e-commerce teams. The first thing we want an eligible workspace to do is generate one usable variation, not simply watch the demo.
+**[See a generated report](example-adoption-report.md)** · [Inspect the SQL](adoption.sql) · [See the input data](demo-feeds.json)
 
-## How I'd run it
+## What the workflow does
 
-1. **Agree on the story.** Product validates the demo and its limitations; the model partner signs off on names, attribution, and claims; both marketing teams agree on the audience, CTA, and distribution. The message: test three creative directions from one approved reference before investing in a full shoot. Don't claim exact logo fidelity or promise time savings we haven't measured.
-2. **Make one demo carry the launch.** Record a walkthrough with an invented product and a consented or original reference. From it, create a landing page, one clip per partner, an email to eligible workspaces, and a short integration guide. The model partner explains availability and what the model does; the app partner shows where users can try it. Use tagged links for distribution, not as proof of causality.
-3. **Separate launch interest from product activation.** Report unique eligible workspaces with a first successful generation in seven days. Compare channel engagement separately, and look at repeat use in fourteen days. Don't add accounts across channels without deduplicating them.
-4. **Make a decision.** If demo interest is high but activation is low, inspect the step from the demo to the first generation. If a cohort activates but doesn't come back, investigate what the second use case is before spending on a bigger launch.
+1. **Build the database.** Python loads four mock feeds into a fresh SQLite file: the eligible workspace roster, campaign interactions, product activity, and commercial coverage. It checks row counts and rejects unknown workspace IDs or duplicate event IDs before the report runs.
+2. **Analyze adoption in SQL.** Aggregate campaign and product events separately and only then join to the eligible roster. This keeps exactly one row per workspace, even when the same team clicks or generates repeatedly. Use a seven-day window, include eligible workspaces with no events, and count adoption only when the new feature successfully generates an image.
+3. **Generate a decision-ready report.** Separate usage from engagement. Route failed attempts to Product, an interested workspace that hasn't tried the feature to its account owner, and an active workspace with an open sales opportunity to Sales. The thresholds and routing are examples, not universal rules.
 
-## What's included
+## A concrete check
 
-- [Launch brief and example copy](launch-brief.md)
-- [Example campaign scoreboard](scoreboard.csv)
-- [Executable scoreboard](scorecard.py) and [tests](test_scorecard.py)
+The sample has six eligible workspaces. Three clicked and two generated at least one image successfully. One workspace generated twice but counts as one adopter. A click does not count as adoption, and a successful event on a different feature or outside the window does not count either. These signals describe what was observed; they don't show that email caused adoption.
 
-### Run it
+## Run it locally
 
-Requires Python 3.9+ and no external packages or API keys.
+Python 3.9+; no accounts, API keys, or extra packages.
 
 ```bash
-python3 scorecard.py scoreboard.csv
-python3 -m unittest -v
+python3 run_adoption.py --out demo-output
+python3 -m unittest -v test_adoption.py
 ```
 
-The illustrative rows represent distinct, preassigned cohorts with seven days of observation. `first_generation_7d / eligible_workspaces` is an adoption rate; `demo_clicks / eligible_workspaces` is an engagement rate. Demo clicks in this fixture are deduplicated by workspace. These are descriptive rates, not a randomized lift study. The script intentionally doesn't aggregate cohorts.
+The command creates a new, empty output directory containing `adoption.sqlite` and `adoption-report.md`. Use a different output directory for another run. The database contains only fictional demo records; the Markdown report is designed to be read without touching the database.
+
+The repository also includes an optional [launch brief](launch-brief.md) to show where the report fits in the partner launch workflow.

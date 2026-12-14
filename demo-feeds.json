@@ -1,0 +1,22 @@
+{
+  "window": ["2027-06-01", "2027-06-08"],
+  "feature": "image_variations",
+  "roster": [["W01",1],["W02",1],["W03",1],["W04",1],["W05",1],["W06",1],["W07",0]],
+  "campaign": [
+    ["C01","W01","2027-06-01","click"],
+    ["C02","W01","2027-06-02","click"],
+    ["C03","W02","2027-06-02","click"],
+    ["C04","W03","2027-06-03","click"],
+    ["C05","W04","2027-06-08","click"]
+  ],
+  "activity": [
+    ["E01","W01","2027-06-02","image_variations","generated"],
+    ["E02","W01","2027-06-04","image_variations","generated"],
+    ["E03","W02","2027-06-05","image_variations","failed"],
+    ["E04","W05","2027-06-07","image_variations","generated"],
+    ["E05","W04","2027-06-05","background_removal","generated"],
+    ["E06","W06","2027-06-08","image_variations","generated"],
+    ["E07","W07","2027-06-05","image_variations","generated"]
+  ],
+  "coverage": [["W01","Team A",1],["W02","Team B",0],["W03","Team A",0],["W05","Team B",0]]
+}
